@@ -4,7 +4,7 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.itzxy.mapper.BookMapper">
     <insert id="add">
-        insert into library.book (book_name, cover, author, publisher, category, stock, borrow_count) VALUES
+         insert into library.book (book_name, cover, author, publisher, category, stock, borrow_count) VALUES
                         (#{bookName},#{cover},#{author},#{publisher},#{category},#{stock},#{borrowCount})
     </insert>
     <update id="update">
