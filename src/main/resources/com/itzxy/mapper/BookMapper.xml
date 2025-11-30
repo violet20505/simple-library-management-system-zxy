@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itzxy.mapper.BookMapper">
+    <insert id="add">
+        insert into library.book (book_name, cover, author, publisher, category, stock, borrow_count) VALUES
+                        (#{bookName},#{cover},#{author},#{publisher},#{category},#{stock},#{borrowCount})
+    </insert>
+    <update id="update">
+        update library.book
+        <set>
+            <if test="bookName!=null and bookName!=''">
+            book_name=#{bookName},
+            </if>
+            <if test="author!=null and author!=''">
+            author=#{author},
+            </if>
+        <if test="cover!=null and cover!=''">
+            cover=#{cover},
+        </if>
+        <if test="category!=null and category!=''">
+        category=#{category},
+        </if>
+        <if test="stock!=null and stock!=''">
+        stock=#{stock},
+        </if>
+        <if test="borrowCount!=null and borrowCount!=''">
+        borrow_count=#{borrowCount},
+        </if>
+        <if test="publisher!=null and publisher!=''">
+        publisher=#{publisher}
+        </if>
+        </set>
+        where id=#{id}
+    </update>
+    <delete id="delete">
+        delete
+        from library.book
+        where id IN
+        <foreach collection="ids" item="id" separator="," open="(" close=")">
+            #{id}
+        </foreach>
+    </delete>
+    <select id="select" resultType="com.itzxy.pojo.Book">
+        select *
+        from library.book
+        <where>
+            <if test="bookName!=null and bookName!=''">
+                and book_name like concat('%',#{bookName},'%')
+            </if>
+            <if test="category!=null and category!=''">
+                and category=#{category}
+            </if>
+            <if test="author!=null and author!=''">
+            and author like concat('%',#{author},'%')
+            </if>
+            </where>
+        order by id
+        LIMIT #{start}, #{pageSize}
+    </select>
+    <select id="count" resultType="java.lang.Long">
+        select count(*)
+        from library.book
+        <where>
+            <if test="bookName!=null and bookName!=''">
+                and book_name like concat('%',#{bookName},'%')
+            </if>
+            <if test="category!=null and category!=''">
+                and category=#{category}
+            </if>
+            <if test="author!=null and author!=''">
+                and author like concat('%',#{author},'%')
+            </if>
+        </where>
+    </select>
+    <select id="selectById" resultType="com.itzxy.pojo.Book">
+        select *from library.book where id=#{id}
+    </select>
+</mapper>
