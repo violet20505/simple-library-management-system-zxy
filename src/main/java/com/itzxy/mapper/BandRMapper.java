@@ -12,7 +12,7 @@ public interface  BandRMapper {
 
     void borrow(String userName, Integer id);
 
-    int returnOne(String userId, String bookId);
+    void returnOne(String userId, String bookId);
 
     int checkstock(Integer id);
 
