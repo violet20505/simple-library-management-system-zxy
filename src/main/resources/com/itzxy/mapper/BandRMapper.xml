@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itzxy.mapper.BandRMapper">
+    <update id="borrow">
+        insert into user_book_borrowing_form (user_id,book_name, book_id, create_time, due_time)
+        values((select id from user where user_name=#{userName}),(select book_name from book where id=#{id}),
+               #{id},now(),date_add(now(),INTERVAL 30 DAY ));
+        UPDATE book SET stock = stock - 1 WHERE id =#{id};
+        update book set borrow_count=borrow_count+1 where id=#{id};
+    </update>
+    <update id="returnOne">
+        update user_book_borrowing_form ub
+            SET
+            ub.return_time = NOW()
+            WHERE
+            ub.user_id=#{userId}
+            AND  ub.book_id = #{bookId};
+
+            UPDATE book SET stock = stock +1 WHERE id =#{bookId};
+            update book set borrow_count=borrow_count-1 where id=#{bookId}
+    </update>
+    <select id="check" resultType="com.itzxy.pojo.UserBorrowingBooks">
+    select
+            ub.id,
+            ub.user_id,
+            ub.book_id,
+            ub.book_name,
+            ub.create_time,
+            ub.due_time,
+            ub.return_time
+        from user_book_borrowing_form ub
+        where
+            user_id=(SELECT user.id from user where user_name=#{userName})
+    </select>
+    <select id="checkstock" resultType="java.lang.Integer">
+    select book.stock from book where id=#{id}
+    </select>
+    <select id="checkAll" resultType="com.itzxy.pojo.UserBorrowingBooks">
+        select *from user_book_borrowing_form;
+    </select>
+
+
+</mapper>
