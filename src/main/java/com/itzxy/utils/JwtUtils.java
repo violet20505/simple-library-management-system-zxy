@@ -41,10 +41,10 @@ public class JwtUtils { // 类名规范：首字母大写 UserJwtUtils
      * @param role 角色（admin/user，使用上面的常量）
      * @return JWT令牌
      */
-    public static String generateJwtWithRole(String Id, String role) {
+    public static String generateJwtWithRole(String Name, String role) {
         // 构建载荷：必含「角色」，可选加「用户ID」
         Map<String, Object> claims = new HashMap<>();
-        claims.put("Id", Id); // 自定义：存储用户ID
+        claims.put("Name", Name); // 自定义：存储用户ID
         claims.put(ROLE_KEY, role);   // 核心：存储角色（权限判断依据）
         return generateJwt(claims);
     }

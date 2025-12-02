@@ -1,6 +1,7 @@
 package com.itzxy.service.impl;
 
 import com.itzxy.mapper.BookMapper;
+import com.itzxy.mapper.LoginMapper;
 import com.itzxy.pojo.Book;
 import com.itzxy.pojo.PageBean;
 import com.itzxy.pojo.Result;
@@ -8,6 +9,7 @@ import com.itzxy.pojo.User;
 import com.itzxy.service.BookService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -16,6 +18,8 @@ public class BookServicelmpl implements BookService {
 
     @Autowired
     private BookMapper bookMapper;
+    @Autowired
+    private LoginMapper loginMapper;
 
     /**
      * 查询书籍/管理即用户都可访问

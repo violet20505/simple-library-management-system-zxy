@@ -14,7 +14,7 @@ import java.util.UUID;
 @RestController
 public class UploadController {
 
-    private static final Logger logger = LoggerFactory.getLogger(BookService.class);
+    private static final Logger logger = LoggerFactory.getLogger(UploadController.class);
     @PostMapping("/api/manager/upload")
     public Result upload(MultipartFile image) throws IOException {
         logger.info("文件上传：{}",image);
@@ -26,8 +26,8 @@ public class UploadController {
         String newFileName= UUID.randomUUID().toString()+ext;
 
 
-        image.transferTo(new File("D:\\book_covers\\"+newFileName));
-        return Result.success();
+        image.transferTo((new File("C:\\Users\\Violet\\IdeaProjects\\simple-library-management-system\\frontend\\public\\images\\"+newFileName)));
+        return Result.success("images/"+newFileName);
     }
 
 }
