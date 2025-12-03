@@ -10,7 +10,7 @@
         UPDATE book SET stock = stock - 1 WHERE id =#{id};
         update book set borrow_count=borrow_count+1 where id=#{id};
     </update>
-    <update id="returnOne">
+    <update id="returnOne"  parameterType="int">
         update user_book_borrowing_form ub
             SET
             ub.return_time = NOW()
@@ -18,8 +18,9 @@
             ub.user_id=#{userId}
             AND  ub.book_id = #{bookId};
 
+            update book set borrow_count=borrow_count-1 where id=#{bookId} and stock>0;
             UPDATE book SET stock = stock +1 WHERE id =#{bookId};
-            update book set borrow_count=borrow_count-1 where id=#{bookId}
+
     </update>
     <select id="check" resultType="com.itzxy.pojo.UserBorrowingBooks">
     select
