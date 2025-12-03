@@ -41,9 +41,8 @@ public class LoginController {
             return Result.error("用户名或密码错误");
         }
 
-        // 2. 校验密码（假设数据库中存储的是加密后的密码，需用相同加密方式比对）
-        // 示例：若密码是明文存储（不推荐），直接比对；若加密（如MD5/BCrypt），需用加密工具校验
-        if (!password.equals(dbUser.getPassword())) { // 实际应使用加密校验（如BCrypt.checkpw）
+
+        if (!password.equals(dbUser.getPassword())) {
             return Result.error("用户名或密码错误");
         }
 
@@ -64,7 +63,7 @@ public class LoginController {
         }
 
         // 2. 校验密码
-        if (!password.equals(dbManager.getPassword())) { // 同样建议加密存储+加密校验
+        if (!password.equals(dbManager.getPassword())) {
             return Result.error("密码错误");
         }
 
