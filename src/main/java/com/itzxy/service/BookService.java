@@ -30,7 +30,6 @@ public interface BookService {
 
     Book update(Book book);
 
-
 }
 
 

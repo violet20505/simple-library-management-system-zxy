@@ -15,7 +15,7 @@ import java.io.IOException;
 @WebFilter(urlPatterns = "/*")
 public class fil implements Filter {
 
-    private static final Logger logger = LoggerFactory.getLogger(BookService.class);
+    private static final Logger logger = LoggerFactory.getLogger(fil.class);
 
     @Override
     public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain) throws IOException, ServletException {
@@ -60,17 +60,26 @@ public class fil implements Filter {
             return;
         }
 
-        if (request.getRequestURI().startsWith("/api/admin/") && !JwtUtils.ROLE_ADMIN.equals(role)) {
+        if (request.getRequestURI().startsWith("/api/manager/") && !JwtUtils.ROLE_ADMIN.equals(role)) {
+
+            response.setCharacterEncoding("UTF-8");
+            response.setContentType("application/json; charset=utf-8");
+
             Result error = Result.error("无管理端权限");
             response.getWriter().write(JSON.toJSONString(error));
             return;
         }
 
-//        if (request.getRequestURI().startsWith("/api/user/") && !JwtUtils.ROLE_USER.equals(role)) {
-//            Result error = Result.error("无权限");
-//            response.getWriter().write(JSON.toJSONString(error));
-//            return;// 返回403：无权限
-//        }
+        if (request.getRequestURI().startsWith("/api/user/") && !JwtUtils.ROLE_USER.equals(role)) {
+
+            response.setCharacterEncoding("UTF-8");
+            response.setContentType("application/json; charset=utf-8");
+
+
+            Result error = Result.error("无权限");
+            response.getWriter().write(JSON.toJSONString(error));
+            return;// 返回403：无权限
+        }
         filterChain.doFilter(request, response);
     }
 }

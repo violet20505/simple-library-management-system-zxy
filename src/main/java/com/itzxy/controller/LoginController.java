@@ -1,5 +1,6 @@
 package com.itzxy.controller;
 
+import com.itzxy.mapper.LoginMapper;
 import com.itzxy.pojo.Manager;
 import com.itzxy.pojo.Result;
 import com.itzxy.pojo.User;
@@ -19,8 +20,9 @@ public class LoginController {
     @Autowired
     private LoginService LoginService;
 
-
-    private static Logger logger = LoggerFactory.getLogger(BookService.class);
+    private static Logger logger = LoggerFactory.getLogger(LoginController.class);
+    @Autowired
+    private BookService bookService;
 
     /**
      * 登录
@@ -31,11 +33,20 @@ public class LoginController {
     public Result userLogin(@RequestBody User user){
         logger.info("用户登录：{}",user);
 
+        String userName = user.getUserName();
+        String password = user.getPassword();
+        // 1. 根据用户名查询数据库中的用户信息
+        User dbUser = LoginService.selectByUserName(userName);
+        if (dbUser == null) {
+            return Result.error("用户名或密码错误");
+        }
 
-        Integer id = user.getId();
-        String userId=id.toString();
 
-        String userJwt= JwtUtils.generateJwtWithRole(userId,"user");
+        if (!password.equals(dbUser.getPassword())) {
+            return Result.error("用户名或密码错误");
+        }
+
+        String userJwt= JwtUtils.generateJwtWithRole(userName,"user");
         return Result.success(userJwt);
     }
 
@@ -43,10 +54,26 @@ public class LoginController {
     public Result managerLogin(@RequestBody Manager manager){
         logger.info("管理登录：{}", manager);
 
-        Integer id = manager.getId();
-        String managerId=id.toString();
+        String managerName = manager.getManagerName();
+        String password = manager.getPassword();
 
-        String userJwt= JwtUtils.generateJwtWithRole(managerId,"manager");
+        Manager dbManager = LoginService.selectByManagerName(managerName);
+        if (dbManager == null) {
+            return Result.error("管理员账号不存在");
+        }
+
+        // 2. 校验密码
+        if (!password.equals(dbManager.getPassword())) {
+            return Result.error("密码错误");
+        }
+
+        String userJwt= JwtUtils.generateJwtWithRole(managerName,"manager");
         return Result.success(userJwt);
+    }
+
+    @PostMapping("/api/login")
+    public Result register(@RequestBody User user){
+        String register = LoginService.register(user);
+        return Result.success(register);
     }
 }

@@ -9,7 +9,6 @@ public class Book {
     private int stock;
     private int borrowCount;
     private String cover;
-
     public Book() {
     }
 
